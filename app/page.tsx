@@ -1,102 +1,128 @@
+"use client";
+
+import Link from "next/link";
 import Image from "next/image";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex flex-col min-h-screen">
+      <main className="flex-grow max-w-6xl mx-auto px-6 py-10">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <section className="text-center mb-16 relative py-12">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 opacity-50 rounded-3xl"></div>
+          <div className="relative">
+            <h1 className="text-5xl font-extrabold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+              Welcome to the LLM Evaluation Dashboard
+            </h1>
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+              Transparent, reproducible benchmarks of today&apos;s top LLMs
+            </p>
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto mb-6">
+              <span className="font-semibold text-blue-600">Mistral</span>,{" "}
+              <span className="font-semibold text-purple-600">OpenAI</span>, and{" "}
+              <span className="font-semibold text-pink-600">Google</span> side by side.
+            </p>
+          </div>
+        </section>
+        <section className="flex justify-center gap-12 items-center mb-16">
+          <Image src="/mistral.png" alt="Mistral" width={100} height={40} />
+          <Image src="/openai.png" alt="OpenAI" width={100} height={40} />
+          <Image src="/google_genai.png" alt="Google" width={100} height={40} />
+        </section>
+        <section className="bg-white shadow rounded-xl p-8 mb-12 grid md:grid-cols-2 gap-6 items-center">
+          <div>
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src="/research.jpg"
+              alt="research"
+              width={400}
+              height={300}
+              className="mx-auto"
             />
-            Deploy now
-          </a>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-3 text-gray-800">About LLM Evaluation</h2>
+            <ul className="text-gray-600 leading-relaxed space-y-2">
+              <li> Compare providers on <strong>latency and cost</strong>.</li>
+              <li> Access <strong>citation-rich reports</strong> for transparency.</li>
+              <li> Reproduce results with consistent configs.</li>
+              <li>
+                Discover when to pick{" "}
+                <span className="text-blue-600 font-medium">Mistral</span>,{" "}
+                <span className="text-purple-600 font-medium">OpenAI</span>, or{" "}
+                <span className="text-pink-600 font-medium">Google</span>.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition">
+            <div className="flex items-center gap-3 mb-3">
+            <Image src="/home.jpg" alt="home" width={40} height={40} />
+            <h3 className="text-xl font-semibold mb-2 text-blue-600"> Home</h3>
+            </div>
+            <p className="text-gray-600 mb-4">
+              Discover the purpose of this project and learn how LLM evaluation helps
+              compare models with consistent and transparent benchmarks.
+            </p>
+            <Link
+              href="/"
+              className="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-lg hover:opacity-90 transition"
+            >
+              Explore
+            </Link>
+          </div>
+
+          <div className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition">
+            <div className="flex items-center gap-3 mb-3">
+            <Image src="/dashboard.jpg" alt="dashboard" width={40} height={40} />
+            <h3 className="text-xl font-semibold mb-2 text-purple-600"> Dashboard</h3>
+            </div>
+            <p className="text-gray-600 mb-4">
+              Access an interactive dashboard to visualize results, track metrics,
+              and compare latency and costs across multiple providers.
+            </p>
+            <Link
+              href="/dashboard"
+              className="inline-block px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-600 text-white rounded-lg hover:opacity-90 transition"
+            >
+              Go to Dashboard
+            </Link>
+          </div>
+
+          <div className="bg-white shadow rounded-xl p-6 hover:shadow-lg transition flex flex-col items-start">
+            <div className="flex items-center gap-3 mb-3">
+              <Image src="/gptr.png" alt="GPTR Logo" width={40} height={40} />
+              <h3 className="text-xl font-semibold text-indigo-600"> GPTR Docs</h3>
+            </div>
+            <p className="text-gray-600 mb-4">
+              Read the official GPTR documentation, explore API references, and learn how to
+              integrate benchmarks into your own workflows.
+            </p>
+            <Link
+              href="https://docs.gptr.dev/docs/gpt-researcher/getting-started/introduction" 
+              target="_blank"
+              className="inline-block px-4 py-2 bg-gradient-to-r from-indigo-500 to-blue-600 text-white rounded-lg hover:opacity-90 transition"
+            >
+              View Docs
+            </Link>
+          </div>
+
+        </section>
+      </main>
+
+      <footer className="bg-gray-100 py-6 mt-10 text-center text-gray-600 text-sm">
+        <p>
+          You can find the source code on{" "}
           <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://github.com/nour427"
             target="_blank"
             rel="noopener noreferrer"
+            className="text-blue-600 underline hover:text-blue-800"
           >
-            Read our docs
+            View on GitHub
           </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        </p>
       </footer>
     </div>
   );
